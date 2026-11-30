@@ -6,6 +6,8 @@ export const site = {
   description: "Canchas para jugar. Un club para volver.",
   studio: "Vorello Agency",
   studioUrl: "https://vorelloagency.com",
+  /** Razón social: titular del copyright (LICENSE y footer). `studio` es la marca, para créditos. */
+  legalName: "Vorello SAS",
   url: "https://ronda-demo.vorelloagency.com",
 } as const;
 
@@ -38,3 +40,6 @@ export type NoticeTopic = keyof typeof notices;
 /** Avisos obligatorios del proyecto conceptual, en un solo párrafo junto a la atribución del estudio (home y reservas). */
 export const conceptNotice =
   `Proyecto conceptual con fines demostrativos para el portfolio de ${site.studio}. El club, sus instalaciones y actividades son ficticios, y las fotografías fueron generadas con IA.`;
+
+/** Copyright del estudio, como elemento propio bajo el aviso. Coincide con el LICENSE: el club es ficticio, el trabajo no. */
+export const copyright = { holder: `© 2026 ${site.legalName}.`, rights: "Todos los derechos reservados." } as const;

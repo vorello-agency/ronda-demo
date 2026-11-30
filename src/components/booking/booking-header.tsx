@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { Copyright } from "@/components/copyright";
 import { StudioCredit } from "@/components/studio-credit";
 import { conceptNotice, site } from "@/config/site";
 import { BackToClub, BackToClubLink } from "./back-to-club";
@@ -20,6 +21,9 @@ export function BookingHeader() {
 export function BookingFooter() {
   return <footer className="ronda-booking-footer">
     <StudioCredit />
-    <p className="ronda-booking-footer-notice">{conceptNotice}</p>
+    <div className="ronda-booking-footer-legal">
+      <p className="ronda-booking-footer-notice">{conceptNotice}</p>
+      <Copyright className="ronda-booking-footer-copyright" />
+    </div>
   </footer>;
 }

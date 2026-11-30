@@ -6,7 +6,7 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Licencia: todos los derechos reservados](https://img.shields.io/badge/Licencia-Todos_los_derechos_reservados-lightgrey?style=flat-square)](LICENSE)
 
 🌐 **Demo en vivo:** [ronda-demo.vorelloagency.com](https://ronda-demo.vorelloagency.com)
 
@@ -73,6 +73,6 @@ ronda-demo/
 ## 5. Licencia y créditos
 
 - **Diseño y desarrollo:** [Vorello Agency](https://vorelloagency.com).
-- **Código:** [MIT](LICENSE). La licencia cubre el código, no las fotografías ni el logotipo de Vorello Agency.
+- **Licencia:** © 2026 Vorello SAS. [Todos los derechos reservados](LICENSE). El código, la ilustración del club, el diseño y los textos se publican solo para mostrar el trabajo del estudio: no se pueden copiar, modificar ni reutilizar sin autorización escrita.
 - **Fotografías:** generadas con IA, solo con fines demostrativos de este proyecto.
 - **Fuentes:** Anton y DM Sans, distribuidas localmente bajo la SIL Open Font License 1.1. Sus licencias están junto a los archivos en `src/app/fonts/`.

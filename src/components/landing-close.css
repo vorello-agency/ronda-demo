@@ -55,6 +55,10 @@
 /* Un párrafo con renglones parejos; su última línea cae a la altura de «Explorar portfolio del estudio».
    En la columna derecha se alinea a la derecha; apilado en celular, a la izquierda. */
 .footer-notice { max-width: 58ch; margin: 0 0 3px; font-size: 13px; line-height: var(--leading-body); text-align: right; text-wrap: balance; }
+/* Aviso y copyright en una columna, alineados a la derecha como el aviso; apilados en celular, a la izquierda. */
+.footer-legal { display: grid; justify-items: end; gap: 6px; }
+.footer-copyright { margin: 0; font-size: 13px; line-height: var(--leading-body); text-align: right; }
+.footer-copyright strong { font-weight: 500; }
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .tournaments-formats { display: block; }
@@ -96,5 +100,6 @@
   .footer-top-link { font-size: 13px; gap: 8px; }
   .footer-wordmark { margin-block: 24px 16px; }
   .footer-bottom { flex-direction: column; align-items: start; gap: 20px; padding-block: 20px 24px; }
-  .footer-notice { text-align: left; }
+  .footer-notice, .footer-copyright { text-align: left; }
+  .footer-legal { justify-items: start; }
 }

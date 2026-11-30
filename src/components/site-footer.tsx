@@ -1,5 +1,6 @@
 import { ArrowUpIcon } from "@phosphor-icons/react/ssr";
 import { ReserveLink } from "@/components/reserve-link";
+import { Copyright } from "@/components/copyright";
 import { StudioCredit } from "@/components/studio-credit";
 import { conceptNotice, footerNavigation, site } from "@/config/site";
 import { HOURS } from "@/lib/booking/club-time";
@@ -30,7 +31,10 @@ export function SiteFooter() {
     <p className="footer-wordmark" aria-hidden="true">{site.name}</p>
     <div className="footer-bottom">
       <StudioCredit />
-      <p className="footer-notice">{conceptNotice}</p>
+      <div className="footer-legal">
+        <p className="footer-notice">{conceptNotice}</p>
+        <Copyright className="footer-copyright" />
+      </div>
     </div>
   </footer>;
 }
