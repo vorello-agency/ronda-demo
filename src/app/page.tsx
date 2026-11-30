@@ -10,9 +10,12 @@ import { TournamentsSection } from "@/components/tournaments-section";
 import { FinalCta } from "@/components/final-cta";
 import { SiteFooter } from "@/components/site-footer";
 import { ExperienceActions } from "@/components/experience-actions";
+import { StructuredData } from "@/components/structured-data";
+import { homeDescription, homeTitle } from "@/config/site";
 
 export default function Home() {
   return <ExperienceActions>
+    <StructuredData path="/" name={homeTitle} description={homeDescription} />
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <div id="inicio" />
     <SiteHeader />

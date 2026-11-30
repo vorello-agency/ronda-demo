@@ -11,6 +11,19 @@ export const site = {
   url: "https://ronda-demo.vorelloagency.com",
 } as const;
 
+/** Título y descripción de la home; `/reservar` define los suyos. */
+export const homeTitle = `${site.name} · ${site.descriptor} — ${site.title}`;
+export const homeDescription = `${site.description} Proyecto conceptual de ${site.studio}.`;
+
+/**
+ * Open Graph común. Cada página lo repite con su `url`, `title` y `description`: los metadatos se combinan de forma
+ * superficial, y un `openGraph` propio reemplaza entero al del layout. La imagen sale de app/opengraph-image.jpg.
+ */
+export const openGraphBase = { type: "website", locale: "es_UY", siteName: `${site.name} · ${site.descriptor}` } as const;
+
+/** Color de la barra del navegador en celular: el mineral del fondo, para que la barra siga a la página. */
+export const themeColor = "#eeece3";
+
 export const navigation: readonly ({ label: string; href: string } | { label: string; topic: NoticeTopic })[] = [
   { label: "El club", href: "#el-club" },
   { label: "Canchas", href: "#canchas" },

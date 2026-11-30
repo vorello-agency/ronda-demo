@@ -1,19 +1,39 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { site } from "@/config/site";
+import { openGraphBase, site } from "@/config/site";
 import { BookingFooter, BookingHeader } from "@/components/booking/booking-header";
 import { BookingIntro } from "@/components/booking/booking-intro";
 import { BookingFlow } from "@/components/booking/booking-flow";
 import { BookingSkeleton } from "@/components/booking/booking-skeleton";
 import { ClubPlanArt } from "@/components/booking/club-plan-art";
 import { ClubWayfindingArt } from "@/components/booking/club-wayfinding-art";
+import { StructuredData } from "@/components/structured-data";
 import "@/components/booking/booking.css";
 
-// Título, descripción y canonical propios: `openGraph`, `robots` y el resto se heredan del layout raíz.
+const title = `Reservá tu cancha · ${site.name} · ${site.descriptor}`;
+const description = `Demostración de reservas de ${site.name}: elegí cancha, día y horario con disponibilidad simulada. No se realizan reservas ni pagos reales. Proyecto conceptual de ${site.studio}.`;
+
+/**
+ * La imagen de la home (app/opengraph-image.jpg) y su texto alternativo. Al definir `openGraph` acá, el del layout se
+ * reemplaza entero y la imagen del archivo no llega sola: se declara con la misma ruta y el mismo alt.
+ */
+const image = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: readFileSync(join(process.cwd(), "src/app/opengraph-image.alt.txt"), "utf8").trim(),
+};
+
+// Título, descripción, canonical y Open Graph propios (si no, al compartir se vería como la home); `robots` se hereda del layout.
 export const metadata: Metadata = {
   alternates: { canonical: "/reservar" },
-  title: `Reservá tu cancha · ${site.name} · ${site.descriptor}`,
-  description: `Demostración de reservas de ${site.name}: elegí cancha, día y horario con disponibilidad simulada. No se realizan reservas ni pagos reales. Proyecto conceptual de ${site.studio}.`,
+  title,
+  description,
+  openGraph: { ...openGraphBase, url: "/reservar", title, description, images: [image] },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
 };
 
 export default function ReservarPage() {
@@ -23,6 +43,7 @@ export default function ReservarPage() {
   const intro = <BookingIntro />;
   const skeleton = <>{intro}<BookingSkeleton art={art} /></>;
   return <div className="ronda-booking">
+    <StructuredData path="/reservar" name={title} description={description} />
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <BookingHeader />
     <main id="contenido" tabIndex={-1}>
